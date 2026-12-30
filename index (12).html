@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcours Data Analyst – Ressources</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F6F8; --surface:#FFFFFF; --ink:#14202B; --muted:#5E6B78; --line:#DDE2E8;
+  --accent:#0F766E; --accent-ink:#fff; --accent-soft:#DDF3EF; --warn:#B45309; --warn-soft:#FDF0DC; --bad:#B42318;
+  --radius:12px;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#0D1318; --surface:#151D24; --ink:#E7EDF2; --muted:#93A1AE; --line:#26323C;
+  --accent:#2DD4BF; --accent-ink:#06211E; --accent-soft:#10312E; --warn:#F5B454; --warn-soft:#33260F; --bad:#FF8A80;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:980px;margin:0 auto;padding:16px 16px 70px}
+
+/* Barre du haut */
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.brand{font-weight:700;font-size:1.05rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.ibtn{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.88rem;font-weight:500}
+.ibtn:hover{border-color:var(--accent)}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:10px 16px;font-weight:600;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.08)}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+
+/* Tableau de bord */
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.kpi .v{font-family:var(--mono);font-weight:600;font-size:1.7rem;line-height:1.15}
+.kpi .l{color:var(--muted);font-size:.82rem}
+.meter{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.two{grid-template-columns:1.2fr 1fr;margin-bottom:12px}
+@media (max-width:720px){.two{grid-template-columns:1fr}}
+.card h2{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+.act{display:flex;align-items:flex-end;gap:4px;height:70px}
+.act div{flex:1;background:var(--accent);border-radius:3px 3px 0 0;min-height:3px;opacity:.9}
+.act div.z{background:var(--line);opacity:1}
+.actlbl{display:flex;justify-content:space-between;color:var(--muted);font-size:.72rem;margin-top:4px}
+.skills{display:grid;gap:8px}
+.sk{display:grid;grid-template-columns:110px 1fr 42px;gap:8px;align-items:center;font-size:.85rem}
+.sk .meter{margin:0;height:6px}
+.sk span:last-child{text-align:right;color:var(--muted)}
+.resume{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--accent-soft);border-color:transparent}
+.resume b{display:block}
+.resume span{color:var(--muted);font-size:.9rem}
+
+/* Liste de projets */
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px;align-items:center}
+.search{flex:1;min-width:180px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;font-size:.85rem;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.projects{display:grid;gap:10px}
+.proj{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.proj:hover{border-color:var(--accent)}
+.pnum{font-family:var(--mono);font-weight:600;font-size:1.05rem;width:44px;height:44px;border-radius:10px;background:var(--bg);display:grid;place-items:center;border:1px solid var(--line)}
+.proj.done .pnum{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.proj b{display:block;font-weight:600}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.tag{font-size:.74rem;padding:2px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.pst{text-align:right;font-size:.82rem;color:var(--muted);min-width:96px}
+.pst .num{display:block;color:var(--ink);font-weight:600}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:.74rem;font-weight:600}
+.pill.late{background:var(--warn-soft);color:var(--warn)}
+.pill.ok{background:var(--accent-soft);color:var(--accent)}
+.proj .meter{grid-column:2 / 4;margin-top:0}
+.empty,.error{border:1px dashed var(--line);border-radius:var(--radius);padding:22px;text-align:center;color:var(--muted)}
+.error{border-color:var(--bad);color:var(--bad)}
+
+/* Vue projet */
+.crumb{background:none;border:0;color:var(--accent);font-weight:600;padding:4px 0;margin-bottom:6px}
+.ph h1{margin:4px 0 6px;font-size:1.5rem;line-height:1.25}
+.ph .tags{margin:8px 0}
+.next{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:14px 0;background:var(--accent-soft);border-color:transparent}
+.next small{color:var(--muted);display:block}
+.sech{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 8px}
+.sech h2{margin:0;font-size:.95rem}
+.sech span{color:var(--muted);font-size:.82rem}
+.res{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.row{display:grid;grid-template-columns:auto 42px 1fr auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px}
+.tick{width:30px;height:30px;border-radius:8px;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;color:transparent;font-weight:700}
+.tick:hover{border-color:var(--accent)}
+.row.done .tick{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.row.done .t b{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.ico{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:20px;background:var(--bg);border:1px solid var(--line)}
+.t b{display:block;font-weight:600;overflow-wrap:anywhere}
+.t small{color:var(--muted)}
+.open{white-space:nowrap}
+@media (max-width:560px){.row{grid-template-columns:auto 1fr auto}.row .ico{display:none}}
+textarea.notes{width:100%;min-height:130px;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);line-height:1.5}
+.hint{color:var(--muted);font-size:.82rem;margin:6px 0 0}
+.foot{margin-top:34px;display:flex;gap:8px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+/* ============ CONFIGURATION ============ */
+const COURSES_INDEX = "courses/index.txt";
+const APP_TITLE = "Parcours Data Analyst";
+const APP_SUB = "OpenClassrooms · ressources par projet";
+const STORE_KEY = "da_parcours_v1";
+
+/* Types de ressources (mots acceptés dans les fichiers de projet) */
+const TYPES = {
+  video:      { label:"Vidéo",         ico:"🎬", alias:["video","vidéo","video overview"] },
+  audio:      { label:"Audio",         ico:"🎧", alias:["audio","audio overview","podcast"] },
+  slides:     { label:"Diaporama",     ico:"🖼️", alias:["slides","slide","slide deck","diapo","diaporama","presentation","présentation"] },
+  infographie:{ label:"Infographie",   ico:"📊", alias:["infographie","infographic"] },
+  cartemental:{ label:"Carte mentale", ico:"🧠", alias:["carte mentale","carte","mindmap","mind map"] },
+  rapport:    { label:"Rapport",       ico:"📄", alias:["rapport","report","fiche","resume","résumé"] },
+  comics:     { label:"Comics (BD)",   ico:"💬", alias:["comics","comic","bd","bande dessinee","bande dessinée"] },
+  siteweb:    { label:"Site web",      ico:"🌐", alias:["site web","site","website","web","mini site","html"] },
+  flashcards: { label:"Flashcards",    ico:"🗂️", alias:["flashcards","flashcard","cartes"] },
+  quiz:       { label:"Quiz",          ico:"❓", alias:["quiz","qcm"] },
+  tableau:    { label:"Tableau",       ico:"📋", alias:["tableau","data table","table"] },
+  notebook:   { label:"Notebook",      ico:"📓", alias:["notebook","jupyter","colab"] },
+  autre:      { label:"Ressource",     ico:"📎", alias:["autre","document","pdf","lien"] }
+};
+
+/* ============ OUTILS ============ */
+const $app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+const localDay = d => new Date(d).toLocaleDateString("sv-SE"); // AAAA-MM-JJ en heure locale
+const fmtMin = m => m >= 60 ? Math.floor(m/60) + " h " + String(m%60).padStart(2,"0") : m + " min";
+
+function typeKey(raw){
+  const n = norm(raw);
+  for (const [k,t] of Object.entries(TYPES)) if (norm(k) === n || t.alias.some(a => norm(a) === n)) return k;
+  return "autre";
+}
+
+/* Lecture d'un fichier de projet (.txt) */
+function parseProject(text, file){
+  const p = { file, id: file.replace(/\.txt$/i,""), titre: file, numero: null, emoji:"", competences:[], echeance:"", items:[] };
+  let inItems = false;
+  for (let line of text.replace(/^\uFEFF/,"").split(/\r?\n/)){
+    line = line.trim();
+    if (!line || line.startsWith("#") || line.startsWith("//")) continue;
+    if (line === "---"){ inItems = true; continue; }
+    if (line.includes("|")){
+      inItems = true;
+      const parts = line.split("|").map(x => x.trim());
+      if (parts.length < 3) continue;
+      let duree = null;
+      if (parts.length >= 4 && /^\d+\s*(min)?$/i.test(parts[parts.length-1])){ duree = parseInt(parts.pop(), 10); }
+      const url = parts.slice(2).join("|").trim();
+      const type = typeKey(parts[0]);
+      if (url) p.items.push({ type, titre: parts[1] || TYPES[type].label, url, duree });
+      continue;
+    }
+    if (!inItems){
+      const m = line.match(/^([^:]+):\s*(.*)$/);
+      if (!m) continue;
+      const k = norm(m[1]), v = m[2].trim();
+      if (k === "titre") p.titre = v;
+      else if (k === "numero" || k === "projet") p.numero = parseInt(v, 10) || null;
+      else if (k === "emoji") p.emoji = v;
+      else if (k === "competences" || k === "skills") p.competences = v.split(/[,;]/).map(x => x.trim()).filter(Boolean);
+      else if (k === "echeance" || k === "deadline") p.echeance = /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : "";
+    }
+  }
+  return p;
+}
+
+/* ============ DONNÉES LOCALES ============ */
+const defaults = () => ({ done:{}, notes:{}, last:"", days:[], theme:"" });
+let S = (() => { try { return Object.assign(defaults(), JSON.parse(localStorage.getItem(STORE_KEY) || "{}")); } catch(e){ return defaults(); } })();
+const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch(e){} };
+
+let projects = null, loadError = "";
+const ui = { filter:"all", q:"" };
+
+async function loadProjects(){
+  const res = await fetch(COURSES_INDEX, { cache:"no-cache" });
+  if (!res.ok) throw new Error("Impossible de lire " + COURSES_INDEX);
+  const files = (await res.text()).split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith("#"));
+  const list = [];
+  for (const f of files){
+    try { const r = await fetch("courses/" + f, { cache:"no-cache" }); if (r.ok) list.push(parseProject(await r.text(), f)); } catch(e){}
+  }
+  list.forEach((p, i) => { p._order = i; });
+  list.sort((a,b) => (a.numero ?? 999) - (b.numero ?? 999) || a._order - b._order);
+  return list;
+}
+
+/* ============ CALCULS ============ */
+const keyOf = (p, i) => p.id + "::" + i.url;
+const isDone = (p, i) => !!S.done[keyOf(p, i)];
+function pstats(p){
+  const n = p.items.length, d = p.items.filter(i => isDone(p, i)).length;
+  return { n, d, pct: n ? Math.round(d / n * 100) : 0, status: !n || d === 0 ? "todo" : d === n ? "done" : "progress" };
+}
+function global(){
+  let n = 0, d = 0, pd = 0, minLeft = 0, timed = 0;
+  for (const p of projects){
+    const s = pstats(p); n += s.n; d += s.d; if (s.status === "done") pd++;
+    for (const i of p.items) if (i.duree && !isDone(p, i)){ minLeft += i.duree; timed++; }
+  }
+  return { n, d, pd, pct: n ? Math.round(d/n*100) : 0, minLeft, timed };
+}
+function streak(){
+  const set = new Set(S.days); let c = 0; const d = new Date();
+  if (!set.has(localDay(d))) d.setDate(d.getDate() - 1);
+  while (set.has(localDay(d))){ c++; d.setDate(d.getDate() - 1); }
+  return c;
+}
+function activity(days = 14){
+  const counts = {};
+  Object.values(S.done).forEach(ts => { const k = localDay(ts); counts[k] = (counts[k] || 0) + 1; });
+  const out = [], d = new Date(); d.setDate(d.getDate() - (days - 1));
+  for (let i = 0; i < days; i++){ const k = localDay(d); out.push({ k, n: counts[k] || 0 }); d.setDate(d.getDate() + 1); }
+  return out;
+}
+function skillStats(){
+  const m = {};
+  for (const p of projects) for (const c of p.competences){
+    const s = pstats(p); const e = m[c] || (m[c] = { n:0, d:0 }); e.n += s.n; e.d += s.d;
+  }
+  return Object.entries(m).filter(([,v]) => v.n).sort((a,b) => b[1].n - a[1].n).slice(0, 8);
+}
+function dueInfo(p){
+  if (!p.echeance) return null;
+  const days = Math.round((new Date(p.echeance + "T00:00:00") - new Date(new Date().toDateString())) / 864e5);
+  const s = pstats(p);
+  if (s.status === "done") return { txt:"", cls:"" };
+  if (days < 0) return { txt:"échéance dépassée de " + (-days) + " j", cls:"late" };
+  if (days === 0) return { txt:"échéance aujourd'hui", cls:"late" };
+  return { txt:"échéance dans " + days + " j", cls: days <= 7 ? "late" : "ok" };
+}
+function resumeTarget(){
+  const byId = id => projects.find(p => p.id === id);
+  const pick = (S.last && byId(S.last) && pstats(byId(S.last)).status !== "done") ? byId(S.last)
+    : projects.find(p => pstats(p).status === "progress") || projects.find(p => pstats(p).status === "todo");
+  return pick || null;
+}
+const nextItem = p => p.items.findIndex(i => !isDone(p, i));
+
+/* ============ ACTIONS ============ */
+function applyTheme(){
+  const t = S.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", t);
+}
+function toggleTheme(){
+  const cur = document.documentElement.getAttribute("data-theme");
+  S.theme = cur === "dark" ? "light" : "dark"; save(); applyTheme();
+}
+function go(hash){ location.hash = hash; }
+function toggleItem(pid, idx){
+  const p = projects.find(x => x.id === pid), it = p.items[idx], k = keyOf(p, it);
+  if (S.done[k]) delete S.done[k];
+  else {
+    S.done[k] = new Date().toISOString();
+    const t = localDay(new Date()); if (!S.days.includes(t)) S.days.push(t);
+  }
+  S.last = pid; save();
+  const y = window.scrollY; renderProject(pid); window.scrollTo(0, y);
+}
+function opened(pid){ S.last = pid; save(); }
+let noteTimer;
+function saveNote(pid, v){ clearTimeout(noteTimer); noteTimer = setTimeout(() => { S.notes[pid] = v; save(); }, 300); }
+
+function exportData(){
+  const blob = new Blob([JSON.stringify(S, null, 2)], { type:"application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "parcours-data-analyst-sauvegarde-" + localDay(new Date()) + ".json";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function importData(input){
+  const f = input.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const d = JSON.parse(r.result);
+      if (typeof d !== "object" || !d.done) throw new Error("format");
+      S = Object.assign(defaults(), d); save(); applyTheme(); route();
+      alert("Sauvegarde importée.");
+    } catch(e){ alert("Fichier de sauvegarde invalide."); }
+  };
+  r.readAsText(f); input.value = "";
+}
+function resetData(){
+  if (confirm("Effacer toute ta progression et tes notes sur cet appareil ?")){ S = defaults(); save(); applyTheme(); go("#/"); route(); }
+}
+
+/* ============ VUES ============ */
+function topbar(back){
+  return `<div class="bar">
+    ${back ? `<button class="ibtn" onclick="go('#/')" aria-label="Retour aux projets">←</button>` : ""}
+    <div class="brand">${esc(APP_TITLE)}<small>${esc(APP_SUB)}</small></div>
+    <button class="ibtn" onclick="toggleTheme()" aria-label="Changer de thème">◐ Thème</button>
+  </div>`;
+}
+
+function renderHome(){
+  if (loadError){ $app.innerHTML = topbar(false) + `<div class="error">${esc(loadError)}</div>`; return; }
+  if (!projects){ $app.innerHTML = topbar(false) + `<div class="empty">Chargement…</div>`; return; }
+  const g = global(), st = streak(), act = activity(14), max = Math.max(1, ...act.map(a => a.n));
+  const sk = skillStats(), rt = resumeTarget();
+  let html = topbar(false);
+
+  if (rt){
+    const s = pstats(rt), ni = nextItem(rt);
+    html += `<div class="card resume" style="margin-bottom:12px">
+      <div><b>${s.d ? "Reprendre" : "Commencer"} : ${rt.numero ? "Projet " + rt.numero + " – " : ""}${esc(rt.titre)}</b>
+      <span>${ni >= 0 ? "Prochaine ressource : " + esc(rt.items[ni].titre) : "Tout est vu"} · ${s.d}/${s.n} ressources</span></div>
+      <button class="btn" onclick="go('#/p/${esc(rt.id)}')">Ouvrir le projet</button></div>`;
+  }
+
+  html += `<div class="grid kpis">
+    <div class="card kpi"><div class="v">${g.pct}%</div><div class="l">du parcours vu</div><div class="meter"><i style="width:${g.pct}%"></i></div></div>
+    <div class="card kpi"><div class="v">${g.pd}<span style="font-size:1rem;color:var(--muted)"> / ${projects.length}</span></div><div class="l">projets terminés</div></div>
+    <div class="card kpi"><div class="v">${g.d}<span style="font-size:1rem;color:var(--muted)"> / ${g.n}</span></div><div class="l">ressources consultées</div></div>
+    <div class="card kpi"><div class="v">${st}</div><div class="l">jour${st>1?"s":""} d'étude d'affilée</div></div>
+  </div>
+  <div class="grid two">
+    <div class="card"><h2>Activité · 14 derniers jours</h2>
+      <div class="act" role="img" aria-label="Ressources terminées par jour sur 14 jours : ${act.map(a => a.n).join(", ")}">
+        ${act.map(a => `<div class="${a.n ? "" : "z"}" style="height:${a.n ? Math.max(8, a.n / max * 100) : 4}%" title="${esc(a.k)} : ${a.n}"></div>`).join("")}
+      </div>
+      <div class="actlbl"><span>${esc(act[0].k.slice(5))}</span><span>aujourd'hui</span></div>
+      ${g.timed ? `<p class="hint">≈ ${fmtMin(g.minLeft)} de contenu restant (${g.timed} ressources chronométrées)</p>` : ""}
+    </div>
+    <div class="card"><h2>Compétences travaillées</h2>
+      ${sk.length ? `<div class="skills">` + sk.map(([name, v]) => {
+        const pc = Math.round(v.d / v.n * 100);
+        return `<div class="sk"><span>${esc(name)}</span><div class="meter"><i style="width:${pc}%"></i></div><span class="num">${pc}%</span></div>`;
+      }).join("") + `</div>` : `<p class="hint">Ajoute une ligne « Compétences: SQL, Python… » dans tes fichiers de projet.</p>`}
+    </div>
+  </div>
+
+  <div class="tools">
+    <input class="search" id="q" type="search" placeholder="Rechercher un projet ou une compétence…" aria-label="Rechercher" value="${esc(ui.q)}" oninput="ui.q=this.value;renderList()">
+    <div class="chips" role="group" aria-label="Filtrer par statut">
+      ${[["all","Tous"],["progress","En cours"],["todo","À commencer"],["done","Terminés"]].map(([k,l]) => `<button class="chip" data-f="${k}" aria-pressed="${ui.filter===k}" onclick="ui.filter='${k}';renderList(true)">${l}</button>`).join("")}
+    </div>
+  </div>
+  <div class="projects" id="list"></div>
+  <div class="foot">
+    <button class="ibtn" onclick="exportData()">⬇ Exporter ma progression</button>
+    <label class="ibtn" style="cursor:pointer">⬆ Importer<input type="file" accept="application/json" hidden onchange="importData(this)"></label>
+    <button class="ibtn" onclick="resetData()">Réinitialiser</button>
+  </div>
+  <p class="hint">La progression est enregistrée dans ce navigateur. Exporte-la de temps en temps pour la sauvegarder ou la retrouver sur un autre appareil.</p>`;
+  $app.innerHTML = html;
+  renderList();
+}
+
+function renderList(chipsToo){
+  const box = document.getElementById("list"); if (!box) return;
+  if (chipsToo) document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.f === ui.filter));
+  const q = norm(ui.q);
+  const list = projects.filter(p => {
+    const s = pstats(p);
+    if (ui.filter !== "all" && s.status !== ui.filter) return false;
+    return !q || norm(p.titre + " " + p.competences.join(" ") + " " + (p.numero || "")).includes(q);
+  });
+  if (!list.length){ box.innerHTML = `<div class="empty">${projects.length ? "Aucun projet ne correspond." : "Aucun projet pour le moment : ajoute un fichier dans courses/."}</div>`; return; }
+  box.innerHTML = list.map(p => {
+    const s = pstats(p), due = dueInfo(p);
+    return `<button class="proj ${s.status === "done" ? "done" : ""}" onclick="go('#/p/${esc(p.id)}')">
+      <span class="pnum">${s.status === "done" ? "✓" : (p.numero ?? "·")}</span>
+      <span><b>${p.emoji ? esc(p.emoji) + " " : ""}${esc(p.titre)}</b>
+        <span class="tags">${p.competences.map(c => `<span class="tag">${esc(c)}</span>`).join("")}</span></span>
+      <span class="pst"><span class="num">${s.d}/${s.n}</span>${due && due.txt ? `<span class="pill ${due.cls}">${esc(due.txt)}</span>` : (s.status === "progress" ? "en cours" : s.status === "todo" ? "à commencer" : "terminé")}</span>
+      <span class="meter" aria-hidden="true"><i style="width:${s.pct}%"></i></span>
+    </button>`;
+  }).join("");
+}
+
+function rowHtml(p, i, idx){
+  const t = TYPES[i.type], done = isDone(p, i);
+  return `<li class="row ${done ? "done" : ""}">
+    <button class="tick" aria-pressed="${done}" aria-label="${done ? "Marquer comme non vu" : "Marquer comme vu"} : ${esc(i.titre)}" onclick="toggleItem('${esc(p.id)}',${idx})">✓</button>
+    <span class="ico" aria-hidden="true">${t.ico}</span>
+    <span class="t"><b>${esc(i.titre)}</b><small>${t.label}${i.duree ? " · " + fmtMin(i.duree) : ""}</small></span>
+    <a class="btn ${done ? "sec" : ""} open" href="${esc(i.url)}" target="_blank" rel="noopener" onclick="opened('${esc(p.id)}')">${done ? "Revoir" : "Ouvrir"}</a>
+  </li>`;
+}
+
+function renderProject(id){
+  const p = projects && projects.find(x => x.id === id);
+  if (!p){ go("#/"); return; }
+  const s = pstats(p), due = dueInfo(p), ni = nextItem(p);
+  const todo = [], seen = [];
+  p.items.forEach((i, idx) => (isDone(p, i) ? seen : todo).push([i, idx]));
+  let html = topbar(true) + `<div class="ph">
+      <div class="mono" style="color:var(--muted);font-size:.85rem">${p.numero ? "PROJET " + p.numero : "PROJET"}</div>
+      <h1>${p.emoji ? esc(p.emoji) + " " : ""}${esc(p.titre)}</h1>
+      <div class="tags">${p.competences.map(c => `<span class="tag">${esc(c)}</span>`).join("")}${due && due.txt ? `<span class="pill ${due.cls}">${esc(due.txt)}</span>` : ""}</div>
+      <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${s.pct}"><i style="width:${s.pct}%"></i></div>
+      <p class="hint"><span class="num">${s.d}/${s.n}</span> ressources vues · ${s.pct}%</p></div>`;
+  if (ni >= 0){
+    const it = p.items[ni];
+    html += `<div class="card next"><div><small>Prochaine ressource</small><b>${TYPES[it.type].ico} ${esc(it.titre)}</b></div>
+      <a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener" onclick="opened('${esc(p.id)}')">Ouvrir</a></div>`;
+  } else if (s.n){
+    html += `<div class="card next"><div><b>Projet terminé ✓</b><small>Toutes les ressources ont été vues. Tu peux les revoir ci-dessous.</small></div></div>`;
+  }
+  if (!s.n) html += `<div class="empty">Ce projet n'a pas encore de ressources.</div>`;
+  if (todo.length) html += `<div class="sech"><h2>À consulter</h2><span>${todo.length} restante${todo.length>1?"s":""}</span></div><ul class="res">${todo.map(([i, x]) => rowHtml(p, i, x)).join("")}</ul>`;
+  if (seen.length) html += `<div class="sech"><h2>Déjà vues</h2><span>${seen.length}</span></div><ul class="res">${seen.map(([i, x]) => rowHtml(p, i, x)).join("")}</ul>`;
+  html += `<div class="sech"><h2>Mes notes</h2><span>enregistrées automatiquement</span></div>
+    <textarea class="notes" aria-label="Notes du projet" placeholder="Points clés, questions pour le mentor, difficultés, liens utiles…" oninput="saveNote('${esc(p.id)}',this.value)">${esc(S.notes[p.id] || "")}</textarea>`;
+  $app.innerHTML = html;
+}
+
+/* ============ ROUTAGE ============ */
+function route(){
+  const m = location.hash.match(/^#\/p\/(.+)$/);
+  if (m){ if (projects) renderProject(decodeURIComponent(m[1])); else renderHome(); }
+  else { renderHome(); window.scrollTo(0, 0); }
+}
+window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
+
+applyTheme();
+route();
+loadProjects().then(list => { projects = list; route(); })
+  .catch(e => { loadError = e.message + ". Vérifie que le dossier « courses » est dans le dépôt et que la page est servie en ligne (pas en double-clic)."; route(); });
+</script>
+</body>
+</html>
