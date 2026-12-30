@@ -1,0 +1,24 @@
+# ===== FORMAT D'UN FICHIER DE PROJET =====
+# En-tête ("Clé: valeur"), puis une ligne "---", puis une ressource par ligne :
+#   type | titre affiché | lien partageable | durée en minutes (facultative)
+#
+# Types : video, audio, slides, infographie, carte mentale, rapport, comics,
+#         site web, flashcards, quiz, tableau, notebook, autre
+# Champs facultatifs de l'en-tête : Emoji, Compétences, Échéance (AAAA-MM-JJ)
+# Les lignes qui commencent par # sont ignorées.
+
+Titre: Analysez des données avec Python et Pandas
+Numéro: 1
+Emoji: 🐼
+Compétences: Python, Pandas, Nettoyage de données
+Échéance: 2027-02-15
+
+---
+video | Présentation du projet | https://notebooklm.google.com/REMPLACER-1 | 8
+site web | Cours en mini site | https://notebooklm.google.com/REMPLACER-2 | 25
+slides | Synthèse en diaporama | https://notebooklm.google.com/REMPLACER-3 | 10
+comics | Pandas en BD | https://notebooklm.google.com/REMPLACER-4 | 6
+carte mentale | Carte mentale du projet | https://notebooklm.google.com/REMPLACER-5
+audio | Résumé audio | https://notebooklm.google.com/REMPLACER-6 | 12
+flashcards | Flashcards – fonctions Pandas | https://notebooklm.google.com/REMPLACER-7 | 10
+quiz | Quiz de validation | https://notebooklm.google.com/REMPLACER-8 | 10

@@ -1,0 +1,8 @@
+Titre: Réalisez une analyse exploratoire de données
+Numéro: 2
+Emoji: 🔎
+Compétences: Statistiques, Visualisation, Python
+---
+rapport | Fiche de synthèse | https://notebooklm.google.com/REMPLACER-9 | 15
+infographie | Infographie – démarche EDA | https://notebooklm.google.com/REMPLACER-10
+video | Vidéo explicative | https://notebooklm.google.com/REMPLACER-11 | 9
