@@ -7,18 +7,23 @@
 # Champs facultatifs de l'en-tête : Emoji, Compétences, Échéance (AAAA-MM-JJ)
 # Les lignes qui commencent par # sont ignorées.
 
-Titre: Analysez des données avec Python et Pandas
-Numéro: 1
-Emoji: 🐼
-Compétences: Python, Pandas, Nettoyage de données
-Échéance: 2027-02-15
 
+Titre: Premiers Pas en Data Analysis
+Numéro: 1
+Emoji: 📊
+Compétences: Découverte du métier Data Analyst, Méthodologie d'apprentissage, Organisation, Neuroplasticité, Intelligence artificielle
 ---
-video | Présentation du projet | https://notebooklm.google.com/REMPLACER-1 | 8
-site web | Cours en mini site | https://notebooklm.google.com/REMPLACER-2 | 25
-slides | Synthèse en diaporama | https://notebooklm.google.com/REMPLACER-3 | 10
-comics | Pandas en BD | https://notebooklm.google.com/REMPLACER-4 | 6
-carte mentale | Carte mentale du projet | https://notebooklm.google.com/REMPLACER-5
-audio | Résumé audio | https://notebooklm.google.com/REMPLACER-6 | 12
-flashcards | Flashcards – fonctions Pandas | https://notebooklm.google.com/REMPLACER-7 | 10
-quiz | Quiz de validation | https://notebooklm.google.com/REMPLACER-8 | 10
+video | La neuroplasticité – Comprendre le cerveau en formation | https://youtu.be/03C6mWWQSOY
+audio | Résumé audio – Premiers Pas en Data Analysis | https://youtu.be/urUbAWe6C7U
+audio | Approfondissement audio – Apprentissage et Data Analysis | https://youtu.be/vpBnZrG3Y5c
+flashcards | Data Analyst – Flashcards de révision | https://notebooklm.link.google/rb8UliNcmdkA
+quiz | Data Analyst – Quiz de validation | https://notebooklm.link.google/csBvTDvV2fxP
+carte mentale | Data Analyst – Carte mentale | https://notebooklm.link.google/b7c9xvZPsNb3
+rapport | 4 Vérités Surprenantes sur le Cerveau, la Data et l'Apprentissage en Ligne | https://nasr-edine.github.io/ocr_data_analyst_project_1/ressources/4%20V%C3%A9rit%C3%A9s%20Surprenantes%20sur%20le%20Cerveau,%20la%20Data%20et%20l'Apprentissage%20en%20Ligne.pdf
+rapport | Briefing – Synthèse du Parcours Data Analyst et du Modèle Pédagogique OpenClassrooms | https://nasr-edine.github.io/ocr_data_analyst_project_1/ressources/Document%20de%20Briefing%20_%20Synth%C3%A8se%20du%20Parcours%20Data%20Analyst%20et%20du%20Mod%C3%A8le%20P%C3%A9dagogique%20OpenClassrooms.pdf
+rapport | Fiche Méthodologique – Neuroplasticité, Gestion du Temps et Culture de l'Erreur | https://nasr-edine.github.io/ocr_data_analyst_project_1/ressources/Fiche%20M%C3%A9thodologique%20_%20Neuroplasticit%C3%A9,%20Gestion%20du%20Temps%20et%20Culture%20de%20l'Erreur%20pour%20l'Apprenant%20en%20Ligne.pdf
+rapport | Guide d'Accompagnement – Les Clés de la Réussite de votre Parcours | https://nasr-edine.github.io/ocr_data_analyst_project_1/ressources/Guide%20d'Accompagnement%20_%20Les%20Cl%C3%A9s%20de%20la%20R%C3%A9ussite%20de%20votre%20Parcours%20(Mentorat%20et%20%C3%89valuations%20Orales).pdf
+rapport | Guide d'Étude – Parcours Data Analyst et Méthodologie d'Apprentissage OpenClassrooms | https://nasr-edine.github.io/ocr_data_analyst_project_1/ressources/Guide%20d'%C3%89tude%20_%20Parcours%20Data%20Analyst%20et%20M%C3%A9thodologie%20d'Apprentissage%20OpenClassrooms.pdf
+comics | La vraie question derrière les chiffres – Bande dessinée | https://nasr-edine.github.io/ocr_data_analyst_project_1/ressources/La_vraie_question_derri%C3%A8re_les_chiffres.pdf
+slides | Playbook d'Intégration Data Analyst | https://nasr-edine.github.io/ocr_data_analyst_project_1/ressources/Playbook_d_Int%C3%A9gration_Data_Analyst.pdf
+
